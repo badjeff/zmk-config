@@ -123,7 +123,7 @@
   feedback-tap-drag-gpios = <&gpio_drv2605_0 0 9>; // waveform: 9
   feedback-tap-drag-ms = <1>;
 
-  feedback-edge-scroll-start-gpios = <&gpio_drv2605_1 0 8>; // waveform: 8
+  feedback-edge-scroll-start-gpios = <&gpio_drv2605_1 0 9>; // waveform: 9
   feedback-edge-scroll-start-ms = <1>;
 
   feedback-edge-scroll-trigger-gpios = <&gpio_drv2605_2 0 9>; // waveform: 9
