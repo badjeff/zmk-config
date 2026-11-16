@@ -29,8 +29,8 @@
 		label = "KSCAN";
 		wakeup-source;
 		diode-direction = "col2row";
-		col-gpios = <&pro_micro 19 GPIO_ACTIVE_HIGH> ;
-		row-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+		col-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH> ;
+		row-gpios = <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
     wakeup-source;
 	};
 	default_transform: keymap_transform {
