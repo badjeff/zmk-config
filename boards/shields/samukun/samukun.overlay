@@ -26,7 +26,7 @@
         zephyr,acquisition-time = <600>;
 };
 
-#include "samukun__capsense_tdrc_gpiote.dtsi"
-// #include "samukun__capsense_tdrc_lpcomp.dtsi"
+// #include "samukun__capsense_tdrc_gpiote.dtsi"
+#include "samukun__capsense_tdrc_lpcomp.dtsi"
 
 // #include "samukun__maxtouch.dtsi"

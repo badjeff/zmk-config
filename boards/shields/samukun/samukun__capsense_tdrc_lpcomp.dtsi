@@ -1,41 +1,24 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
 
 / {
-	/*
-	 * The label is capsense_tdrc so samukun.keymap's input listener does not
-	 * have to change when switching implementations. Only one of
-	 * samukun__capsense_tdrc_gpiote.dtsi and
-	 * samukun__capsense_tdrc_lpcomp.dtsi may be included.
-	 */
 	capsense_tdrc: capsense_tdrc_lpcomp {
 		compatible = "capsense-tdrc-lpcomp-input";
 		status = "okay";
 
 		/*
-		 * shared drive pin P0.11 charges the copper pad on P0.29 (AIN5)
-		 * through a 4 MΩ resistor.
-		 *
+		 * single pad, because LPCOMP has one analog input:
 		 * [drive-gpios: P0.11]---[4 MΩ]---[copper pad]---[pad-gpios: P0.29 / AIN5]
-		 *
-		 * LPCOMP has one analog input, so this node is single-pad by
-		 * contract. The pad must be one of P0.02..P0.05 (AIN0..3) or
-		 * P0.28..P0.31 (AIN4..7), and lpcomp-input must match the pin.
 		 */
 		drive-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
 		pad-gpios = <&gpio0 29 GPIO_ACTIVE_HIGH>;
 		lpcomp-input = <5>; /* AIN5 = P0.29 */
 
-		/*
-		 * 6/8 VDD is close to the GPIO input threshold the RC driver
-		 * sees, so both implementations measure a similar baseline for
-		 * the same pad and resistor. 4/8 VDD would cross the threshold
-		 * earlier and read a shorter time.
-		 */
 		reference-eighths = <6>;
 		enable-hysteresis;
 
-		settle-us = <10>;
+		settle-us = <100>;
 		timeout-us = <3000>;
+		confirm-us = <30>;
 
 		scan-interval-ms = <10>;
 		idle-scan-interval-ms = <60>;
@@ -44,16 +27,12 @@
 		touch-threshold-permille = <100>;
 		release-threshold-permille = <60>;
 		debounce-samples = <2>;
+		noise-touch-samples = <3>;
 		calibration-samples = <16>;
 	};
 };
 
-/*
- * The nRF52 COMP and LPCOMP share one hardware block. Select the LPCOMP
- * personality so that the nrfx LPCOMP driver is available; NRFX_LPCOMP is
- * gated on a devicetree node with this compatible. The capsense driver uses
- * the peripheral directly, so no Zephyr comparator device is enabled.
- */
+/* COMP and LPCOMP share one hardware block; select the LPCOMP personality. */
 &comp {
 	compatible = "nordic,nrf-lpcomp";
 	status = "okay";
