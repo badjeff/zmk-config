@@ -47,7 +47,7 @@
 	// 	diode-direction = "col2row";
 	// 	col-gpios
 	// 		= 
-	// 			//<&pro_micro 19 GPIO_ACTIVE_HIGH>
+	// 			//<&gpio1 11 GPIO_ACTIVE_HIGH>
 
 	// 			<&sr0 0 GPIO_ACTIVE_HIGH>
 	// 		, <&sr0 1 GPIO_ACTIVE_HIGH>
