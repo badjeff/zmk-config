@@ -120,6 +120,19 @@
                 input-processors = <&zip_ping ANALOG_AXIS_HIRES_ATTR_RESUME>;
         };
 
+        capsense_listener {
+                compatible = "zmk,input-listener";
+                device = <&capsense_tdrc>;
+                // input-processors = <&zip_ping ANALOG_AXIS_HIRES_ATTR_RESUME>;
+                // input-processors = <&capsense_keys>;
+        };
+        // capsense_keys: capsense_keys {
+        //         compatible = "zmk,input-processor-behaviors";
+        //         #input-processor-cells = <0>;
+        //         codes = <INPUT_BTN_0 INPUT_BTN_1>;
+        //         bindings = <&kp A &kp B>;
+        // };
+
         // zip_fwd_to_hid_mou2nd: zip_forward_fwd_to_hid_mou2nd {
         //         compatible = "zmk,input-processor-fwd-to-hid-mou2nd";
         //         #input-processor-cells = <0>;

@@ -1,0 +1,40 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	capsense_tdrc: capsense_tdrc_gpiote {
+		compatible = "capsense-tdrc-gpiote-input";
+		status = "okay";
+
+		/*
+		 * shared drive pin P0.11 charges the copper pad on P0.29 through
+		 * a 4 MΩ resistor.
+		 *
+		 * one pad:
+		 * [drive-gpios: P0.11]---[4 MΩ]---[copper pad]---[pad-gpios: P0.29]
+		 *
+		 * extra pad: join the second resistor at the drive pin, i.e. on the
+		 * shared node, and add a pad-gpios entry. never tap between an
+		 * existing resistor and its pad, and never tie pads together:
+		 *
+		 * [drive-gpios: P0.11]
+		 *                    |
+		 *                    +---[4 MΩ]---[copper pad]---[pad-gpios: P0.29]
+		 *                    |
+		 *                    +---[4 MΩ]---[copper pad]---[pad-gpios: P0.30]
+		 */
+		drive-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
+		pad-gpios = <&gpio0 29 GPIO_ACTIVE_HIGH>;
+
+		settle-us = <10>;
+		timeout-us = <3000>;
+
+		scan-interval-ms = <10>;
+		idle-scan-interval-ms = <60>;
+		idle-timeout-ms = <5000>;
+
+		touch-threshold-permille = <100>;
+		release-threshold-permille = <60>;
+		debounce-samples = <2>;
+		calibration-samples = <16>;
+	};
+};

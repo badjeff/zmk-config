@@ -175,5 +175,9 @@ manifest:
       remote: badjeff
       revision: main
 
+    - name: capsense-input-zephyr-module
+      remote: badjeff
+      revision: main
+
   self:
     path: config
