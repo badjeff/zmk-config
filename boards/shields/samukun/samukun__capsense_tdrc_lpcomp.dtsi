@@ -1,39 +1,43 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
 
 / {
-	capsense_tdrc: capsense_tdrc_lpcomp {
-		compatible = "capsense-tdrc-lpcomp-input";
-		status = "okay";
+  capsense_tdrc: capsense_tdrc_lpcomp {
+    compatible = "capsense-tdrc-lpcomp-input";
+    status = "okay";
 
-		/*
-		 * single pad, because LPCOMP has one analog input:
-		 * [drive-gpios: P0.11]---[4 MΩ]---[copper pad]---[pad-gpios: P0.29 / AIN5]
-		 */
-		drive-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
-		pad-gpios = <&gpio0 29 GPIO_ACTIVE_HIGH>;
-		lpcomp-input = <5>; /* AIN5 = P0.29 */
+    /*
+     * single pad, because LPCOMP has one analog input:
+     * [drive-gpios: P0.11]---[2 MΩ]---[copper pad]---[pad-gpios: P0.29 / AIN5]
+     */
+    drive-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
+    pad-gpios = <&gpio0 29 GPIO_ACTIVE_HIGH>;
+    lpcomp-input = <5>; /* AIN5 = P0.29 */
 
-		reference-eighths = <6>;
-		enable-hysteresis;
+    reference-eighths = <6>;
+    enable-hysteresis;
 
-		settle-us = <100>;
-		timeout-us = <3000>;
-		confirm-us = <30>;
+    /* TIMER4 is the default, clear of the GPIOTE sample's TIMER3. */
+    nrf-timer = <4>;
 
-		scan-interval-ms = <10>;
-		idle-scan-interval-ms = <60>;
-		idle-timeout-ms = <5000>;
+    settle-us = <30>;
+    timeout-us = <3000>;
+    confirm-us = <30>;
 
-		touch-threshold-permille = <100>;
-		release-threshold-permille = <60>;
-		debounce-samples = <2>;
-		noise-touch-samples = <3>;
-		calibration-samples = <16>;
-	};
+    scan-interval-ms = <10>;
+    idle-scan-interval-ms = <60>;
+    idle-timeout-ms = <5000>;
+
+    touch-threshold-permille = <200>;
+    release-threshold-permille = <60>;
+    debounce-samples = <5>;
+
+    noise-touch-samples = <3>;
+    calibration-samples = <16>;
+  };
 };
 
 /* COMP and LPCOMP share one hardware block; select the LPCOMP personality. */
 &comp {
-	compatible = "nordic,nrf-lpcomp";
-	status = "okay";
+  compatible = "nordic,nrf-lpcomp";
+  status = "okay";
 };
