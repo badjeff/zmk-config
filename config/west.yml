@@ -179,10 +179,6 @@ manifest:
       remote: badjeff
       revision: main
 
-    - name: capsense-mutual-input-zephyr-module
-      remote: badjeff
-      revision: main
-
     - name: zmk-behavior-position-alias
       remote: badjeff
       revision: main
