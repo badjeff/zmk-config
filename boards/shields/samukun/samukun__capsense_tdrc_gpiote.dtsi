@@ -1,4 +1,5 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 / {
   capsense_tdrc: capsense_tdrc_gpiote {
@@ -41,8 +42,60 @@
     /* Above neighbour cross-talk (~330/1000), below direct touch (>1400/1000). */
     touch-threshold-permille = <400>;
     release-threshold-permille = <60>;
-    debounce-samples = <5>;
+    debounce-samples = <3>;
     
     calibration-samples = <16>;
   };
 };
+
+
+/* Capsense input-report route */
+
+/ {
+  capsense_listener {
+    compatible = "zmk,input-listener";
+    device = <&capsense_tdrc>;
+    input-processors = <&capsense_keys>;
+  };
+  capsense_keys: capsense_keys {
+    compatible = "zmk,input-processor-behaviors";
+    #input-processor-cells = <0>;
+    codes = <INPUT_BTN_0 INPUT_BTN_1>;
+    // &pal from https://github.com/badjeff/zmk-behavior-position-alias
+    bindings = <&pal 0 &pal 1>;
+  };
+};
+// /{
+//   tap_only: tap_only {
+//     compatible = "zmk,behavior-hold-tap";
+//     #binding-cells = <2>;
+//     flavor = "tap-preferred";
+//     tapping-term-ms = <180>;
+//     bindings = <&none>, <&pal>;
+//   };
+// };
+// &capsense_keys {
+//   bindings = <&tap_only 0 0 &pal 1>;
+// };
+
+
+/* Capsense GPIO kscan route. */
+
+&capsense_tdrc {
+  // disable-input-report;
+  capsense_gpio_keys: gpio-keys {
+    compatible = "capsense-input-gpio";
+    status = "okay";
+    state-indices = <0 1>;
+    gpio-controller;
+    #gpio-cells = <2>;
+  };
+};
+// &kscan0 {
+//   /delete-property/ diode-direction;
+//   /delete-property/ col-gpios;
+//   /delete-property/ row-gpios;
+//   compatible = "zmk,kscan-gpio-direct";
+//   input-gpios = <&capsense_gpio_keys 0 GPIO_ACTIVE_HIGH>,
+//                 <&capsense_gpio_keys 1 GPIO_ACTIVE_HIGH>;
+// };

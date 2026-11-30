@@ -147,8 +147,10 @@
         5000ms idle switches to 0ms (suspend polling), then set
         poll-period-en-gpios to INACTIVE (powerdown command)
         */
-        // poll-period-downshift-ms = <8 200 100 7000 0>; // enable suspending
-        poll-period-downshift-ms = <8 200 100 7000 700>; // disable suspending
+        // poll-period-downshift-ms = <8 200 100 7000 700>; // disable suspending
+        poll-period-downshift-ms = <8 200 100 7000 0>; // enable suspending
+        poll-period-upshift-gpios = <&capsense_gpio_keys 0 GPIO_ACTIVE_HIGH>;
+
         poll-period-en-gpios = <&gpio_ads1220 ADS1220_GPIO_PIN_EN GPIO_ACTIVE_HIGH>;
 
         axis-x {

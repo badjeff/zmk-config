@@ -3,9 +3,6 @@
 
 zephyr_library()
 
-dt_comp_path(zip_ping_paths COMPATIBLE "zmk,input-processor-ping")
-if(DEFINED zip_ping_paths)
-  target_sources(app PRIVATE input_processor_ping.c)
-endif()
+target_sources(app PRIVATE input_processor_ping.c)
 
 zephyr_include_directories(include)

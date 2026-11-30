@@ -92,46 +92,33 @@
         //         input-processors = <&zip_fwd_to_hid_joystick>;
 	// };
 
-        // tpoint0_mmv_ibl {
-        //         compatible = "zmk,input-listener";
-        //         device = <&anin0>;
-
-        //         // // 4-wire strain gauge sensor board
-        //         // input-processors = <&xy_transf (INPUT_TRANSFORM_X_INVERT)>
-        //         //                 , <&xy_scaler 5 11>
-        //         //                 // , <&xy_scaler 1 137> , <&to_wheel>, <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
-        //         //                 // , <&zip_fwd_to_hid_mou2nd>
-        //         //                 ;
-
-        //         // 6-wire strain gauge sensor board
-        //         input-processors = <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
-        //                         , <&xy_scaler 5 13>
-        //                         // , <&xy_scaler 1 55> , <&to_wheel>, <&xy_transf (INPUT_TRANSFORM_X_INVERT)>
-        //                         // , <&zip_fwd_to_hid_mou2nd>
-        //                         ;
-        // };
-        // zip_ping: zip_ping {
-        //         compatible = "zmk,input-processor-ping";
-        //         #input-processor-cells = <1>;
-        //         analog-axis-hires-dev = <&anin0>;
-        // };
-        // tpoint0_ping_listener {
-        //         compatible = "zmk,input-listener";
-        //         device = <&mkp>;
-        //         input-processors = <&zip_ping ANALOG_AXIS_HIRES_ATTR_RESUME>;
-        // };
-
-        capsense_listener {
+        tpoint0_mmv_ibl {
                 compatible = "zmk,input-listener";
-                device = <&capsense_tdrc>;
-                // input-processors = <&zip_ping ANALOG_AXIS_HIRES_ATTR_RESUME>;
-                input-processors = <&capsense_keys>;
+                device = <&anin0>;
+
+                // // 4-wire strain gauge sensor board
+                // input-processors = <&xy_transf (INPUT_TRANSFORM_X_INVERT)>
+                //                 , <&xy_scaler 5 11>
+                //                 // , <&xy_scaler 1 137> , <&to_wheel>, <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                //                 // , <&zip_fwd_to_hid_mou2nd>
+                //                 ;
+
+                // 6-wire strain gauge sensor board
+                input-processors = <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                , <&xy_scaler 5 13>
+                                // , <&xy_scaler 1 55> , <&to_wheel>, <&xy_transf (INPUT_TRANSFORM_X_INVERT)>
+                                // , <&zip_fwd_to_hid_mou2nd>
+                                ;
         };
-        capsense_keys: capsense_keys {
-                compatible = "zmk,input-processor-behaviors";
-                #input-processor-cells = <0>;
-                codes = <INPUT_BTN_0 INPUT_BTN_1>;
-                bindings = <&pal 0 &pal 1>;
+        zip_ping: zip_ping {
+                compatible = "zmk,input-processor-ping";
+                #input-processor-cells = <1>;
+                analog-axis-hires-dev = <&anin0>;
+        };
+        tpoint0_ping_listener {
+                compatible = "zmk,input-listener";
+                device = <&mkp>;
+                input-processors = <&zip_ping ANALOG_AXIS_HIRES_ATTR_RESUME>;
         };
 
         // zip_fwd_to_hid_mou2nd: zip_forward_fwd_to_hid_mou2nd {
