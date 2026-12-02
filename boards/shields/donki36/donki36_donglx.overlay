@@ -16,14 +16,9 @@
 };
 
 #include "donki36__esb_addr.dtsi"
+#include "donki36__esb_bt_hci.dtsi"
 
 #include "donki36_zplit.dtsi"
-
-/* SoftDevice Controller shares the radio with ESB via MPSL timeslots. */
-&bt_hci_controller {
-	compatible = "nordic,bt-hci-sdc";
-	status = "okay";
-};
 
 // &s_encoder {
 //     status = "okay";

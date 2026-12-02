@@ -1,0 +1,11 @@
+/*
+ * Copyright (c) 2026 badjeff
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/* SoftDevice Controller shares the radio with ESB via MPSL timeslots. */
+&bt_hci_controller {
+	compatible = "nordic,bt-hci-sdc";
+	status = "okay";
+};

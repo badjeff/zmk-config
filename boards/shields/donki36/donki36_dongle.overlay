@@ -16,6 +16,7 @@
 };
 
 #include "donki36__esb_addr.dtsi"
+#include "donki36__esb_bt_hci.dtsi"
 
 #include "donki36_zplit.dtsi"
 
