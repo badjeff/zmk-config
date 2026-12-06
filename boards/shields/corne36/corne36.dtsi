@@ -12,6 +12,12 @@
 		zmk,kscan = &kscan0;
 	};
 
+	ble_scan_window: ble-scan-window {
+		compatible = "zmk,ble-scan-window";
+		status = "okay";
+		peripheral-scan-timeout-ms = <12000>;
+	};
+
 	default_transform: keymap_transform_0 {
 		compatible = "zmk,matrix-transform";
 		columns = <10>;

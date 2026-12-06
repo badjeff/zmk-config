@@ -58,10 +58,14 @@ RC(4,0) RC(4,1) RC(4,2)
 &tball0_split { status = "disabled"; };
 &tball1_split { status = "disabled"; };
 &tball2_split { status = "disabled"; };
+&tball3_split { status = "disabled"; };
 &tpoint0_split { status = "disabled"; };
 &tpad0_split { status = "disabled"; };
 &mou0_split { device = <&mou0>; input-processors = <&zip_report_rate_limit 4>, <&zip_xyz>; };
 &mou1_split { status = "disabled"; };
+&mou2_split { status = "disabled"; };
+&mou2_split_alt { status = "disabled"; };
+&mou3_split { status = "disabled"; };
 
 &uicr {
    nfct-pins-as-gpios;

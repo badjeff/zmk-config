@@ -183,5 +183,13 @@ manifest:
       remote: badjeff
       revision: main
 
+    - name: zmk-feature-ble-scan-window
+      remote: badjeff
+      revision: main
+
+    - name: zmk-feature-cdc-acm-bootloader-trigger
+      remote: badjeff
+      revision: main
+
   self:
     path: config

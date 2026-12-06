@@ -1,0 +1,2 @@
+config SHIELD_BARE
+    def_bool $(shields_list_contains,bare)

@@ -87,8 +87,19 @@
                 compatible = "zmk,input-processor-scaler";
                 #input-processor-cells = <2>;
                 type = <INPUT_EV_REL>;
-                codes = <INPUT_REL_X>;
+                codes = <INPUT_REL_Y>;
+                track-remainders;
         };
+        /* decompress z to xy */
+        zip_zxy_alt: zip_zxy_alt {
+                compatible = "zmk,input-processor-xyz";
+                #input-processor-cells = <0>;
+                type = <INPUT_EV_REL>;
+                decompress;
+                z-code = <INPUT_REL_Z>;
+                xy-codes = <INPUT_REL_X INPUT_REL_Y>;
+        };
+
         to_wheel: to_wheel {
                 compatible = "zmk,input-processor-code-mapper";
                 #input-processor-cells = <0>;
@@ -155,7 +166,8 @@
                 compatible = "zmk,input-listener";
                 device = <&tpoint0_split>;
                 input-processors = <&zip_zxy>, <&zip_report_rate_limit 8>
-                                 , <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>;
+                                 , <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                 , <&xy_scaler 10 11>;
                 precise {
                         layers = <NUM>;
                         process-next;
@@ -164,7 +176,9 @@
                 scroll {
                         layers = <CFG>;
                         process-next;
-                        input-processors = <&xy_scaler 1 22>, <&x_scaler 0 1>
+                        input-processors = <&xy_scaler 1 76>
+                                        // , <&x_scaler 0 1>
+                                        , <&xy_transf (INPUT_TRANSFORM_X_INVERT)>
                                          , <&to_wheel>;
                 };
         };
@@ -173,8 +187,9 @@
                 compatible = "zmk,input-listener";
                 device = <&tpad0_split>;
                 input-processors = <&zip_zxy>, <&zip_report_rate_limit 8>
-                                 , <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
-                                 , <&x_scaler 4 3>, <&y_scaler 5 3>;
+                                , <&xy_scaler 4 7>;
+                                //  , <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                //  , <&x_scaler 4 3>, <&y_scaler 5 3>;
                 precise {
                         layers = <NUM>;
                         process-next;
@@ -183,7 +198,9 @@
                 scroll {
                         layers = <CFG>;
                         process-next;
-                        input-processors = <&xy_scaler 1 22>, <&x_scaler 0 1>
+                        input-processors = <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                         , <&xy_scaler 1 70>
+                                        //  , <&x_scaler 0 1>
                                          , <&to_wheel>;
                 };
         };
@@ -223,6 +240,74 @@
                                          , <&to_wheel>;
                 };
         };
+        tball3_mmv_il {
+                compatible = "zmk,input-listener";
+                device = <&tball3_split>;
+                input-processors = <&zip_zxy>, <&zip_report_rate_limit 1>;
+                precise {
+                        layers = <NUM>;
+                        process-next;
+                        input-processors = <&xy_scaler 2 3>;
+                };
+                scroll {
+                        layers = <CFG>;
+                        process-next;
+                        input-processors = <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                        , <&xy_scaler 1 55> // , <&x_scaler 0 1>
+                                        , <&to_wheel>;
+                };
+        };
+        mou2_mmv_il {
+                compatible = "zmk,input-listener";
+                device = <&mou2_split>;
+                input-processors = <&zip_zxy>, <&zip_report_rate_limit 1>;
+                precise {
+                        layers = <NUM>;
+                        process-next;
+                        input-processors = <&xy_scaler 2 3>;
+                };
+                scroll {
+                        layers = <CFG>;
+                        process-next;
+                        input-processors = <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                         , <&xy_scaler 1 40>, <&x_scaler 0 1>
+                                         , <&to_wheel>;
+                };
+        };
+        mou3_mmv_il {
+                compatible = "zmk,input-listener";
+                device = <&mou3_split>;
+                input-processors = <&zip_zxy>, <&zip_report_rate_limit 1>;
+                precise {
+                        layers = <NUM>;
+                        process-next;
+                        input-processors = <&xy_scaler 2 3>;
+                };
+                scroll {
+                        layers = <CFG>;
+                        process-next;
+                        input-processors = <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                         , <&xy_scaler 1 40>, <&x_scaler 0 1>
+                                         , <&to_wheel>;
+                };
+        };
+
+        mou2_mmv_il_alt {
+                compatible = "zmk,input-listener";
+                device = <&mou2_split_alt>;
+                trackball_mode_overriding {
+                        layers = <PHS>;
+                        input-processors = <&zip_zxy_alt>;
+                };
+                normal_scrolling_mode {
+                        layers = <BAS GME NUP LHB NUM FUN CFG>;
+                        input-processors = <&zip_zxy_alt>
+                                         , <&xy_transf (INPUT_TRANSFORM_Y_INVERT)>
+                                         , <&xy_scaler 1 40> // , <&x_scaler 0 1>
+                                         , <&to_wheel>;
+                };
+        };
+
 
         behaviors {
                 ht: hold_tap_mods {
@@ -520,7 +605,7 @@
    &tog CFG       &isa ISA_ON   &isa ISA_OFF  &isa ISA_SLP  &tempo            &m_s SCL_L   &m_s SCL_D    &m_s SCL_U  &m_s SCL_R    &tog CFG
    &kg RSHFT CFG  &mkp RCLK     &mkp MCLK     &mkp LCLK     &bapp             &bapp        &mkp LCLK     &mkp MCLK   &mkp RCLK     &kg RSHFT CFG
                                 &trans        &trans        &out OUT_TOG      &trans       &trans        &trans
-   &trans   &trans   &trans
+   &trans   &dpi_cycle(1)   &trans
    &trans   &trans   &trans
    &trans   &trans   &trans
    &trans   &trans   &trans

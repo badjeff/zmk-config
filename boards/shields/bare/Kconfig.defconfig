@@ -1,0 +1,6 @@
+if SHIELD_BARE
+
+config ZMK_KEYBOARD_NAME
+    default "BARE"
+
+endif

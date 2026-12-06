@@ -7,6 +7,12 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
 
+// /* SoftDevice Controller shares the radio with ESB via MPSL timeslots. */
+// &bt_hci_controller {
+// 	compatible = "nordic,bt-hci-sdc";
+// 	status = "okay";
+// };
+
 &bq25186 {
 			constant-charge-current-max-microamp = <200000>; // 200mA
 };

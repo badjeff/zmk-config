@@ -36,7 +36,24 @@
 &tball0_split { status = "disabled"; };
 &tball1_split { status = "disabled"; };
 &tball2_split { status = "disabled"; };
+&tball3_split { status = "disabled"; };
 &tpoint0_split { status = "disabled"; };
 &tpad0_split { status = "disabled"; };
 &mou0_split { status = "disabled"; };
 &mou1_split { status = "disabled"; };
+&mou2_split { status = "disabled"; };
+&mou2_split_alt { status = "disabled"; };
+&mou3_split { status = "disabled"; };
+
+/{
+    dpi_cycle: dpi_cycle {
+        compatible = "zmk,behavior-sensor-attr-cycle";
+        status = "disabled";
+        #binding-cells = <1>;
+        values = <0>; // dummy list on central, put actual DPI on peripheral side
+        attr = <0>;
+        sensor_device = <&s_encoder>; // dummy device, put actual device on peripheral side
+        display-name = "DPI cycle";
+        // persistant;
+    };
+};

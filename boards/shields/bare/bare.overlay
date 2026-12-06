@@ -1,0 +1,23 @@
+/*
+ * Minimal firmware: USB CDC ACM + 1200-baud UF2 entry only.
+ * No keyboard matrix, no BLE, no display, no settings erase.
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,kscan = &bare_kscan;
+    };
+
+    bare_kscan: bare_kscan {
+        compatible = "zmk,kscan-mock";
+        columns = <1>;
+        rows = <0>;
+        events = <>;
+    };
+
+    bootloader_trigger: bootloader_trigger {
+        compatible = "zmk,cdc-acm-bootloader-trigger";
+    };
+};
