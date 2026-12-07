@@ -22,6 +22,7 @@ include:
 
   - board: xiao_ble//zmk
     shield: donki36_donglx
+    snippet: no-console
     # snippet: studio-rpc-usb-uart
 
   - board: nice_nano@2.0.0//zmk
