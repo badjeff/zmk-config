@@ -131,6 +131,14 @@ manifest:
       remote: badjeff
       revision: main
 
+    - name: bdm-020-touchpad-zephyr-module
+      remote: badjeff
+      revision: main
+
+    - name: zmk-input-processor-bdm-020-touchpad
+      remote: badjeff
+      revision: main
+
     - name: zmk-input-processor-cirque
       remote: badjeff
       revision: main

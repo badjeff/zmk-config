@@ -1,0 +1,6 @@
+if SHIELD_SHELL
+
+config ZMK_KEYBOARD_NAME
+    default "SHELL"
+
+endif

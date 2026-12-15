@@ -1,0 +1,108 @@
+/*
+ * Copyright (c) 2026 badjeff
+ * SPDX-License-Identifier: MIT
+ *
+ * mXT144U touchpad (PS5 DualSense BDM-020, SMALL-IC / 4 mm QFN variant) on XIAO BLE
+ * The BIG-IC variant is a different touch controller and is not supported here.
+ * --------------------------------------------------------
+ *
+ * The I2C bus uses D4 / D5 (P0.04 / P0.05). CHG and RESET use D6 / D7
+ * (P1.11 / P1.12); those two are the XIAO UART pins, so uart0 is disabled
+ * below to release them as plain GPIOs.
+ *
+ * Wiring (the tinned silver pads on the back of the touchpad module):
+ *
+ *   XIAO BLE                     mXT144U module (bm-020)
+ *   -------------------------    -------------------------------------------
+ *   3V3  --------------------->  VDD      (pin 22) core/analog + sensor
+ *   3V3  --------------------->  VDDIO    (pin 24) I/O rail (see below)
+ *   GND  --------------------->  GND      (pins 21/29/38 + exposed pad)
+ *   D4 / P0.04 --------------->  SDA      (pin 26)  I2C address 0x4B (measured)
+ *   D5 / P0.05 --------------->  SCL      (pin 27)
+ *   D6 / P1.11 <---------------  CHG      (pin 30)  active-low IRQ
+ *   D7 / P1.12 --------------->  RESET    (pin 28)  active-low
+ *   (leave open)                 DBG_SS   (pin 31)  debug only
+ *   (leave open)                 DBG_CLK  (pin 25)  debug only
+ *
+ *   Physical touch surface: ~52 x 23 mm (small-IC module outline ~65 x 40 mm
+ *   per parts listings; another listing gives the PCB as 50 x 25 mm).
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/* P1.11 / P1.12 are the XIAO UART pins; release them for CHG / RESET. */
+&uart0 {
+	status = "disabled";
+};
+
+&pinctrl {
+	i2c1_default: i2c1_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 0, 4)>,
+						  <NRF_PSEL(TWIM_SCL, 0, 5)>;
+			bias-pull-up;
+		};
+	};
+
+	i2c1_sleep: i2c1_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 0, 4)>,
+				<NRF_PSEL(TWIM_SCL, 0, 5)>;
+			low-power-enable;
+		};
+	};
+};
+
+&i2c1 {
+	status = "okay";
+	compatible = "nordic,nrf-twim";
+	pinctrl-0 = <&i2c1_default>;
+	pinctrl-1 = <&i2c1_sleep>;
+	pinctrl-names = "default", "sleep";
+	clock-frequency = <100000>;
+
+	zephyr,concat-buf-size = <128>;
+	zephyr,flash-buf-max-size = <128>;
+
+	mxt144u: mxt144u@4b {
+		compatible = "microchip,maxtouch-bdm-020";
+		status = "okay";
+		reg = <0x4b>;
+
+		chg-gpios = <&gpio1 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		reset-gpios = <&gpio1 12 GPIO_ACTIVE_LOW>;
+
+		/* Less sensitive than factory (gain=20 / tchthr=30): on this bare
+		 * module those values report a finger hovering about 5 mm above. */
+		gain = <8>;
+		touch-threshold = <40>;
+
+		/* Optional orientation tweaks for this physical mounting: */
+		/* swap-xy; */
+		invert-x;
+		invert-y;
+	};
+};
+
+#include <input/processors/bdm-020-touchpad.dtsi>
+
+&zip_bdm020 {
+	//  inertial-disable;
+
+  // feedback-tap-drag-gpios = <&gpio_drv2605_0 0 9>; // waveform: 9
+  // feedback-tap-drag-ms = <1>;
+
+  // feedback-edge-scroll-start-gpios = <&gpio_drv2605_1 0 8>; // waveform: 8
+  // feedback-edge-scroll-start-ms = <1>;
+
+  // feedback-edge-scroll-trigger-gpios = <&gpio_drv2605_2 0 9>; // waveform: 9
+  // feedback-edge-scroll-trigger-ms = <1>;
+
+  // /* Enable haptic feedback on touching/gliding
+  //  * (Steam Deck / Steam Controller favor)
+  //  */
+  // // feedback-glide-gpios = <&gpio_drv2605_3 0 9>; // waveform: 9
+  // // feedback-glide-ms = <1>;
+  // // feedback-glide-interval-ms = <25>;
+};

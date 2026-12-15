@@ -1,0 +1,17 @@
+/*
+ * Remove every reference to the USB CDC ACM UART and disable the node the
+ * XIAO BLE board adds via Zephyr's cdc_acm_serial.dtsi.
+ */
+/ {
+	chosen {
+		/delete-property/ zephyr,console;
+		/delete-property/ zephyr,shell-uart;
+		/delete-property/ zephyr,uart-mcumgr;
+		/delete-property/ zephyr,bt-mon-uart;
+		/delete-property/ zephyr,bt-c2h-uart;
+	};
+};
+
+&board_cdc_acm_uart {
+	status = "disabled";
+};

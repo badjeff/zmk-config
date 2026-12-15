@@ -15,7 +15,8 @@
 // 		;
 // };
 
-#include "sparklite_touchpad_cirque.dtsi"
+// #include "sparklite_touchpad_cirque.dtsi"
+#include "sparklite_touchpad_mxt144u.dtsi"
 // #include "sparklite_trackball_adns9800.dtsi"
 // #include "sparklite_trackball_pmw3610.dtsi"
 // #include "sparklite_trackball_paw3395.dtsi"
