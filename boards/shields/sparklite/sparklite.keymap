@@ -252,16 +252,17 @@
         mxt144u_abs_il: mxt144u_abs_il {
                 compatible = "zmk,input-listener";
                 device = <&mxt144u>;
-                input-processors = <&zip_bdm020>;
+                // input-processors = <&zip_bdm020>;
+                input-processors = <&zip_fwd_to_hid_ptp>;
         };
-        mxt144u_mmv_il: mxt144u_mmv_il {
-                compatible = "zmk,input-listener";
-                device = <&zip_bdm020>;
-                input-processors = <&xy_scaler 2 3>
-                                , <&wh_transf (INPUT_TRANSFORM_Y_INVERT)>
-                                , <&w_scaler 2 7>
-                                , <&zip_fwd_to_hid_mou2nd>;
-        };
+        // mxt144u_mmv_il: mxt144u_mmv_il {
+        //         compatible = "zmk,input-listener";
+        //         device = <&zip_bdm020>;
+        //         input-processors = <&xy_scaler 2 3>
+        //                         , <&wh_transf (INPUT_TRANSFORM_Y_INVERT)>
+        //                         , <&w_scaler 2 7>
+        //                         , <&zip_fwd_to_hid_mou2nd>;
+        // };
         // behaviors {
         //         bdm020_inertial: bdm020_inertial {
         //                 compatible = "zmk,behavior-sensor-attr-cycle";
@@ -287,25 +288,51 @@
         //         };
         // };
 
-        hid_mice {
+        // hid_mice {
+        //         #address-cells = <1>;
+        //         #size-cells = <0>;
+        //         hid_mouse@0 {
+        //                 compatible = "zmk,hid-mou2nd";
+        //                 status = "okay";
+        //                 reg = <0>;
+        //                 hid-binding-num = <1>;
+        //                 report-id = <1>;
+        //                 usage = <0x02>; /* HID Usage: Mouse (Default) */
+        //                 button-count = <5>;
+        //                 smooth-scrolling; /* this descriptor includes the Resolution Multiplier */
+        //         };
+        // };
+        // zip_fwd_to_hid_mou2nd: zip_forward_fwd_to_hid_mou2nd {
+        //         compatible = "zmk,input-processor-fwd-to-hid-mou2nd";
+        //         #input-processor-cells = <0>;
+        //         hid-reg = <0>;
+        // };
+
+        hid_digitizers {
                 #address-cells = <1>;
                 #size-cells = <0>;
-                hid_mouse@0 {
-                        compatible = "zmk,hid-mou2nd";
+                hid_ptp@0 {
+                        compatible = "zmk,hid-ptp";
                         status = "okay";
                         reg = <0>;
                         hid-binding-num = <1>;
                         report-id = <1>;
-                        usage = <0x02>; /* HID Usage: Mouse (Default) */
-                        button-count = <5>;
-                        smooth-scrolling; /* this descriptor includes the Resolution Multiplier */
+                        input-mode-report-id = <8>;
+                        contact-count-max = <5>;
+                        logical-x-max = <1919>;
+                        logical-y-max = <1079>;
+                        physical-x = <520>;
+                        physical-y = <230>;
+                        keepalive-interval-ms = <2000>; /* Windows-only: PTP keepalive. */
                 };
         };
-        zip_fwd_to_hid_mou2nd: zip_forward_fwd_to_hid_mou2nd {
-                compatible = "zmk,input-processor-fwd-to-hid-mou2nd";
+        zip_fwd_to_hid_ptp: zip_forward_fwd_to_hid_ptp {
+                compatible = "zmk,input-processor-fwd-to-hid-ptp";
                 #input-processor-cells = <0>;
                 hid-reg = <0>;
+                // mt-slot-offset = <2>;
         };
+
         mskp: hid_mou2nd_key_press {
                 compatible = "zmk,behavior-hid-mou2nd-key-press";
                 #binding-cells = <1>;
@@ -313,7 +340,8 @@
 	mskp_il {
 		compatible = "zmk,input-listener";
 		device = <&mskp>;
-                input-processors = <&zip_fwd_to_hid_mou2nd>;
+                // input-processors = <&zip_fwd_to_hid_mou2nd>;
+                input-processors = <&zip_fwd_to_hid_ptp>;
 	};
 
         // erm0_obl__enter_raise_layer {

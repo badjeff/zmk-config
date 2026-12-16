@@ -99,6 +99,10 @@ manifest:
       remote: badjeff
       revision: main
 
+    - name: zmk-hid-ptp
+      remote: badjeff
+      revision: main
+
     # - name: zmk-split-peripheral-input-relay
     #   remote: badjeff
     #   revision: main
